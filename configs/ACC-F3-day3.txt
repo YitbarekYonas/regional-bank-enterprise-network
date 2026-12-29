@@ -1,0 +1,487 @@
+Building configuration...
+
+Current configuration : 5061 bytes
+
+!
+
+version 12.2
+
+no service timestamps log datetime msec
+
+no service timestamps debug datetime msec
+
+service password-encryption
+
+!
+
+hostname ACC-F3
+
+!
+
+enable secret 5 $1$mERr$YSTCExKv0g.PZQKcjuY1x/
+
+!
+
+!
+
+!
+
+no ip domain-lookup
+
+ip domain-name regionalbank.lab
+
+!
+
+vtp mode transparent
+
+!
+
+!
+
+!
+
+spanning-tree mode rapid-pvst
+
+spanning-tree extend system-id
+
+!
+
+vlan 10
+
+ name Executive
+
+!
+
+vlan 50
+
+ name IT
+
+!
+
+vlan 80
+
+ name Printers
+
+!
+
+vlan 99
+
+ name Net-Mgmt
+
+!
+
+vlan 999
+
+ name Unused-Native
+
+!
+
+interface FastEthernet0/1
+
+ description EXECUTIVE-ENDPOINTS
+
+ switchport access vlan 10
+
+ switchport mode access
+
+ spanning-tree portfast
+
+ spanning-tree bpduguard enable
+
+!
+
+interface FastEthernet0/2
+
+ description EXECUTIVE-ENDPOINTS
+
+ switchport access vlan 10
+
+ switchport mode access
+
+ spanning-tree portfast
+
+ spanning-tree bpduguard enable
+
+!
+
+interface FastEthernet0/3
+
+ description EXECUTIVE-ENDPOINTS
+
+ switchport access vlan 10
+
+ switchport mode access
+
+ spanning-tree portfast
+
+ spanning-tree bpduguard enable
+
+!
+
+interface FastEthernet0/4
+
+ description EXECUTIVE-ENDPOINTS
+
+ switchport access vlan 10
+
+ switchport mode access
+
+ spanning-tree portfast
+
+ spanning-tree bpduguard enable
+
+!
+
+interface FastEthernet0/5
+
+ description EXECUTIVE-ENDPOINTS
+
+ switchport access vlan 10
+
+ switchport mode access
+
+ spanning-tree portfast
+
+ spanning-tree bpduguard enable
+
+!
+
+interface FastEthernet0/6
+
+ description EXECUTIVE-ENDPOINTS
+
+ switchport access vlan 10
+
+ switchport mode access
+
+ spanning-tree portfast
+
+ spanning-tree bpduguard enable
+
+!
+
+interface FastEthernet0/7
+
+ description EXECUTIVE-ENDPOINTS
+
+ switchport access vlan 10
+
+ switchport mode access
+
+ spanning-tree portfast
+
+ spanning-tree bpduguard enable
+
+!
+
+interface FastEthernet0/8
+
+ description EXECUTIVE-ENDPOINTS
+
+ switchport access vlan 10
+
+ switchport mode access
+
+ spanning-tree portfast
+
+ spanning-tree bpduguard enable
+
+!
+
+interface FastEthernet0/9
+
+ description IT-ENDPOINTS
+
+ switchport access vlan 50
+
+ switchport mode access
+
+ spanning-tree portfast
+
+ spanning-tree bpduguard enable
+
+!
+
+interface FastEthernet0/10
+
+ description IT-ENDPOINTS
+
+ switchport access vlan 50
+
+ switchport mode access
+
+ spanning-tree portfast
+
+ spanning-tree bpduguard enable
+
+!
+
+interface FastEthernet0/11
+
+ description IT-ENDPOINTS
+
+ switchport access vlan 50
+
+ switchport mode access
+
+ spanning-tree portfast
+
+ spanning-tree bpduguard enable
+
+!
+
+interface FastEthernet0/12
+
+ description IT-ENDPOINTS
+
+ switchport access vlan 50
+
+ switchport mode access
+
+ spanning-tree portfast
+
+ spanning-tree bpduguard enable
+
+!
+
+interface FastEthernet0/13
+
+ description IT-ENDPOINTS
+
+ switchport access vlan 50
+
+ switchport mode access
+
+ spanning-tree portfast
+
+ spanning-tree bpduguard enable
+
+!
+
+interface FastEthernet0/14
+
+ description IT-ENDPOINTS
+
+ switchport access vlan 50
+
+ switchport mode access
+
+ spanning-tree portfast
+
+ spanning-tree bpduguard enable
+
+!
+
+interface FastEthernet0/15
+
+ description IT-ENDPOINTS
+
+ switchport access vlan 50
+
+ switchport mode access
+
+ spanning-tree portfast
+
+ spanning-tree bpduguard enable
+
+!
+
+interface FastEthernet0/16
+
+ description IT-ENDPOINTS
+
+ switchport access vlan 50
+
+ switchport mode access
+
+ spanning-tree portfast
+
+ spanning-tree bpduguard enable
+
+!
+
+interface FastEthernet0/17
+
+ description IT-ENDPOINTS
+
+ switchport access vlan 50
+
+ switchport mode access
+
+ spanning-tree portfast
+
+ spanning-tree bpduguard enable
+
+!
+
+interface FastEthernet0/18
+
+ description IT-ENDPOINTS
+
+ switchport access vlan 50
+
+ switchport mode access
+
+ spanning-tree portfast
+
+ spanning-tree bpduguard enable
+
+!
+
+interface FastEthernet0/19
+
+ description IT-ENDPOINTS
+
+ switchport access vlan 50
+
+ switchport mode access
+
+ spanning-tree portfast
+
+ spanning-tree bpduguard enable
+
+!
+
+interface FastEthernet0/20
+
+ description IT-ENDPOINTS
+
+ switchport access vlan 50
+
+ switchport mode access
+
+ spanning-tree portfast
+
+ spanning-tree bpduguard enable
+
+!
+
+interface FastEthernet0/21
+
+ description IT-ENDPOINTS
+
+ switchport access vlan 50
+
+ switchport mode access
+
+ spanning-tree portfast
+
+ spanning-tree bpduguard enable
+
+!
+
+interface FastEthernet0/22
+
+ description IT-ENDPOINTS
+
+ switchport access vlan 50
+
+ switchport mode access
+
+ spanning-tree portfast
+
+ spanning-tree bpduguard enable
+
+!
+
+interface FastEthernet0/23
+
+ description FLOOR-3-PRINTER
+
+ switchport access vlan 80
+
+ switchport mode access
+
+ spanning-tree portfast
+
+ spanning-tree bpduguard enable
+
+!
+
+interface FastEthernet0/24
+
+ description FLOOR-3-ACCESS-POINT
+
+ switchport access vlan 99
+
+ switchport mode access
+
+ spanning-tree portfast
+
+ spanning-tree bpduguard enable
+
+!
+
+interface GigabitEthernet0/1
+
+ description TRUNK-TO-DISTRIBUTION
+
+ switchport trunk native vlan 999
+
+ switchport trunk allowed vlan 10,50,80,99
+
+ switchport mode trunk
+
+ switchport nonegotiate
+
+!
+
+interface GigabitEthernet0/2
+
+ description TRUNK-TO-DISTRIBUTION
+
+ switchport trunk native vlan 999
+
+ switchport trunk allowed vlan 10,50,80,99
+
+ switchport mode trunk
+
+ switchport nonegotiate
+
+!
+
+interface Vlan1
+
+ no ip address
+
+ shutdown
+
+!
+
+banner motd ^CAuthorised access only. Activity is logged.^C
+
+!
+
+!
+
+!
+
+line con 0
+
+ password 7 080D4D4C2617090E5F28030A3924282D62
+
+ logging synchronous
+
+ login
+
+ exec-timeout 5 0
+
+!
+
+line vty 0 4
+
+ login
+
+line vty 5 15
+
+ login
+
+!
+
+!
+
+!
+
+!
+
+end

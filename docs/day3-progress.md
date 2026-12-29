@@ -1,58 +1,102 @@
-# Day 3 Progress – Layer 2 Foundation
+# Day 3 — Layer 2 Network Foundation
 
-**Project:** Regional Bank Headquarters Enterprise Network  
-**Status:** Partially completed  
-**Date:** December 28, 2026
+## 1. Objective
 
-## Completed work
+Implement and verify the Layer 2 foundation of the Regional Bank Headquarters enterprise network using VLAN segmentation, 802.1Q trunking, Rapid PVST+, EtherChannel, and access-port security.
 
-### VLAN configuration
-Created and verified the required VLANs on DS1, DS2, ACC-F1, ACC-F2, ACC-F3, ACC-SRV and SW-DMZ.
+## 2. VLAN Implementation
 
-All switches use VTP transparent mode.
+Created the required VLANs across the distribution and access switches.
 
-### Spanning Tree
-- Enabled Rapid PVST+ on all seven switches.
-- Configured DS1 as primary root for VLANs 10, 30, 50, 70, 90 and 99.
-- Configured DS2 as primary root for VLANs 20, 40, 60, 80 and 100.
-- Verified DS1 as root for VLAN 10.
-- Verified DS2 as root for VLAN 20.
+- VLAN 10 — Executive
+- VLAN 20 — Administration
+- VLAN 30 — Finance
+- VLAN 40 — HR
+- VLAN 50 — IT
+- VLAN 60 — Retail Banking
+- VLAN 70 — Servers
+- VLAN 80 — Printers
+- VLAN 90 — Corporate Wi-Fi
+- VLAN 99 — Network Management
+- VLAN 100 — Guest Wi-Fi
+- VLAN 200 — DMZ
+- VLAN 999 — Unused/Native
 
-### Trunk configuration
+VTP was configured in transparent mode. VLAN 200 was restricted to SW-DMZ.
+
+## 3. Trunk Configuration
+
 Configured 802.1Q trunks between distribution and access switches.
 
 - Native VLAN: 999
-- Allowed VLANs restricted according to the addressing and segmentation plan.
-- Verified trunking status and VLAN forwarding.
+- DTP negotiation disabled using `switchport nonegotiate`.
+- Allowed VLAN lists restricted according to the connected access switch.
+- Trunk operation verified using `show interfaces trunk`.
 
-### EtherChannel
-Configured a two-link EtherChannel between DS1 and DS2 using GigabitEthernet1/0/23 and GigabitEthernet1/0/24.
+## 4. EtherChannel
 
-The initial LACP active configuration caused both links to be suspended with a VLAN-mask compatibility error in Packet Tracer.
+Configured a two-link Layer 2 EtherChannel between DS1 and DS2.
 
-After rebuilding the EtherChannel and testing static mode, both links successfully bundled using:
+Static EtherChannel mode (`mode on`) was used after LACP configuration attempts resulted in suspended member ports and VLAN-mask compatibility errors in the Packet Tracer simulation.
 
-`channel-group 1 mode on`
+Verification on both switches:
 
-Verification on both switches showed:
+- Port-channel 1: `SU`
+- Gi1/0/23: bundled (`P`)
+- Gi1/0/24: bundled (`P`)
 
-- Port-channel1: Layer 2, in use.
-- Both physical interfaces: bundled.
-- Port-channel1: 802.1Q trunking.
-- Native VLAN: 999.
-- Intended VLANs allowed and forwarding.
+Both physical links successfully operate as one logical Port-channel.
 
-**Implementation note:** Static EtherChannel was selected for this Packet Tracer implementation after the LACP configuration failed repeatedly. Static EtherChannel does not negotiate, so both ends must have matching configuration. LACP remains preferable for production environments.
+## 5. Spanning Tree
 
-### Configuration persistence
-Saved the running configurations on DS1 and DS2 to startup-config after the EtherChannel and STP configuration.
+Enabled Rapid PVST+ on all seven Layer 2 switches.
 
-## Remaining Day 3 tasks
+Configured root bridge priorities:
 
-- Configure access ports on ACC-F1, ACC-F2, ACC-F3 and ACC-SRV.
-- Configure DMZ access ports on SW-DMZ.
-- Apply PortFast and BPDU Guard to endpoint-facing ports.
-- Verify final VLAN assignments, trunking and STP behavior.
-- Complete testing and documentation.
+- DS1 primary root: VLANs 10, 30, 50, 70, 90 and 99.
+- DS2 primary root: VLANs 20, 40, 60, 80 and 100.
 
-**Current milestone:** Core Layer 2 configuration partially completed and saved in Packet Tracer.
+Verified root bridge selection using `show spanning-tree vlan`.
+
+## 6. Access Port Security
+
+Configured endpoint ports with:
+
+- Static access VLAN assignments.
+- PortFast.
+- BPDU Guard.
+
+Unused access ports were assigned to VLAN 999 and administratively shut down.
+
+## 7. Verification
+
+The following commands were used:
+
+```cisco
+show vlan brief
+show interfaces trunk
+show etherchannel summary
+show spanning-tree vlan 10
+show spanning-tree vlan 20
+show spanning-tree summary
+show interfaces status
+```
+
+Results confirmed the intended VLAN assignments, trunk operation, EtherChannel membership, Rapid PVST+ operation, and spanning-tree root placement.
+
+## 8. Known Simulator Limitation and Design Notes
+
+- LACP attempts failed in the Packet Tracer environment; static EtherChannel was used as a documented simulator workaround.
+- SW-DMZ Gi0/1 is configured as an access port in VLAN 200 for the firewall DMZ connection. Its physical link remains pending firewall interface configuration.
+- The WLC management connection on ACC-SRV Fa0/4 is provisional and will be reviewed during wireless implementation.
+- Native VLAN 999 is intentionally excluded from the allowed VLAN lists because it is reserved and unused.
+
+## 9. Checkpoint
+
+The completed Layer 2 configuration was saved in:
+
+`packet-tracer/phase1-day3-l2.pkt`
+
+Switch configuration backups are stored in the `configs/` directory.
+
+**Status:** Day 3 Layer 2 implementation and verification completed. Ready for Layer 3 implementation.
