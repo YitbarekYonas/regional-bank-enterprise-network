@@ -1,261 +1,297 @@
-# Regional Bank Headquarters Enterprise Network
+# Regional Bank Headquarters – Enterprise Network Design
+
+A practical enterprise networking portfolio project built in **Cisco Packet Tracer 9.0.1**. This project simulates the design, implementation, configuration, and verification of a regional bank headquarters network.
+
+The network is designed around a three-tier architecture with redundant distribution gateways, VLAN segmentation, dual ISP connectivity, firewall security, a DMZ, wireless access, and centralized network services.
+
+---
 
 ## Project Overview
 
-This project designs and implements an enterprise network infrastructure for a regional bank headquarters with approximately 180 employees across three floors.
+**Project name:** Regional Bank Headquarters Enterprise Network  
+**Repository:** `regional-bank-enterprise-network`  
+**Platform:** Cisco Packet Tracer 9.0.1  
+**Network range:** `10.10.0.0/16`  
+**Architecture:** Three-tier hierarchical network  
+**Status:** Active Development
 
-The network is designed to provide secure, reliable, scalable, and manageable connectivity for different departments, internal services, wireless users, and external Internet access.
+### Project Objectives
 
-The project uses Cisco Packet Tracer 9.0.1 to simulate an enterprise network environment and demonstrate practical networking skills, including VLANs, subnetting, inter-VLAN routing, redundancy, network security, and WAN connectivity.
+- Design a scalable enterprise network for a regional bank.
+- Implement VLAN-based departmental segmentation.
+- Configure inter-VLAN routing using Layer 3 switches.
+- Implement gateway redundancy using HSRP.
+- Implement Layer 2 redundancy using EtherChannel and Rapid PVST+.
+- Design redundant WAN connectivity through two ISPs.
+- Implement firewall security, NAT/PAT, and DMZ isolation.
+- Configure centralized network services such as DHCP and DNS.
+- Document configurations, verification results, and troubleshooting.
+
+---
 
 ## Network Topology
 
-The following diagram illustrates the physical network topology and its major security and architectural zones.
-
 ![Regional Bank Headquarters Enterprise Network Topology](design/topology.png)
 
-*Figure 1: Regional Bank Headquarters Enterprise Network Topology, designed in Cisco Packet Tracer.*
+The network follows a three-tier hierarchical architecture:
 
-### Network Zones
+| Layer | Devices | Responsibilities |
+|---|---|---|
+| Core | CORE1, CORE2 | High-speed Layer 3 backbone connectivity |
+| Distribution | DS1, DS2 | Inter-VLAN routing, HSRP, STP root placement, and policy enforcement |
+| Access | ACC-F1, ACC-F2, ACC-F3, ACC-SRV | Endpoint connectivity and VLAN assignment |
 
-- **WAN / INTERNET:** ISP1, ISP2, INET, and SRV-INET.
-- **EDGE & SECURITY:** EDGE1 and FW1.
-- **CORE LAYER:** CORE1 and CORE2.
-- **DISTRIBUTION LAYER:** DS1 and DS2.
-- **ACCESS LAYER:** ACC-F1, ACC-F2, ACC-F3, and ACC-SRV.
-- **PUBLIC SERVICES – DMZ:** SW-DMZ and SRV-WEB.
+Additional network components include:
 
-## Project Objectives
+- **WAN:** ISP1, ISP2, INET, and EDGE1
+- **Security:** FW1 (ASA firewall)
+- **DMZ:** SW-DMZ and SRV-WEB
+- **Wireless:** WLC1 and three lightweight access points
+- **Internal services:** DNS/DHCP, file, and monitoring servers
+- **Endpoints:** Departmental printers and client devices
 
-- Design a structured three-tier enterprise network architecture.
-- Implement VLAN-based network segmentation.
-- Configure trunk links and inter-switch connectivity.
-- Implement EtherChannel for link aggregation.
-- Configure Spanning Tree Protocol for Layer 2 redundancy.
-- Implement inter-VLAN routing and gateway redundancy.
-- Provide Internet connectivity through dual ISP connections.
-- Separate public-facing services using a DMZ.
-- Implement network security and access control.
-- Document configurations, testing, and troubleshooting.
+---
 
-## Network Environment
+## VLAN and IP Addressing Plan
 
-The simulated bank headquarters includes the following departments and network segments:
+The internal network uses the private address block `10.10.0.0/16`.
 
-| VLAN | Department / Purpose |
+| VLAN | Name | Network | Subnet Mask | HSRP Virtual IP |
+|---:|---|---|---|---|
+| 10 | Executive | `10.10.2.32/28` | `255.255.255.240` | `10.10.2.33` |
+| 20 | Administration | `10.10.1.128/27` | `255.255.255.224` | `10.10.1.129` |
+| 30 | Finance | `10.10.1.64/26` | `255.255.255.192` | `10.10.1.65` |
+| 40 | HR | `10.10.1.224/27` | `255.255.255.224` | `10.10.1.225` |
+| 50 | IT | `10.10.1.160/27` | `255.255.255.224` | `10.10.1.161` |
+| 60 | Retail Banking | `10.10.0.128/25` | `255.255.255.128` | `10.10.0.129` |
+| 70 | Servers | `10.10.2.0/27` | `255.255.255.224` | `10.10.2.1` |
+| 80 | Printers | `10.10.2.48/28` | `255.255.255.240` | `10.10.2.49` |
+| 90 | Corporate Wi-Fi | `10.10.0.0/25` | `255.255.255.128` | `10.10.0.1` |
+| 99 | Network Management | `10.10.1.192/27` | `255.255.255.224` | `10.10.1.193` |
+| 100 | Guest Wi-Fi | `10.10.1.0/26` | `255.255.255.192` | `10.10.1.1` |
+| 200 | DMZ | `10.10.2.64/27` | `255.255.255.224` | Planned: `10.10.2.65` |
+| 999 | Unused Native VLAN | No IP subnet | — | — |
+
+The complete addressing plan, including the distribution switch SVI addresses, is available in [`addressing/ip-addressing-plan.md`](addressing/ip-addressing-plan.md).
+
+---
+
+## Implemented Features
+
+### Day 1 – Project Planning and Network Design
+
+- Defined the regional bank network scenario and requirements.
+- Planned the hierarchical network architecture.
+- Selected network devices and established naming conventions.
+- Created the initial repository structure.
+- Designed the logical topology.
+
+### Day 2 – Physical Topology and Device Baseline
+
+- Added and connected the planned network devices.
+- Implemented the physical topology in Packet Tracer.
+- Configured baseline settings on the IOS devices.
+- Configured the ASA hostname and initial management settings.
+- Saved the physical topology checkpoint.
+
+### Day 3 – Layer 2 Implementation
+
+- Created the required VLANs.
+- Configured VTP transparent mode.
+- Implemented Rapid PVST+.
+- Configured trunk links with native VLAN 999.
+- Disabled Dynamic Trunking Protocol negotiation on configured trunks.
+- Implemented a two-link static EtherChannel between DS1 and DS2.
+- Assigned departmental access ports.
+- Configured PortFast and BPDU Guard on endpoint ports.
+- Established the planned STP root distribution between DS1 and DS2.
+- Verified EtherChannel, trunking, VLANs, and spanning-tree configuration.
+
+**Implementation note:** Static EtherChannel mode (`mode on`) was used after LACP configuration attempts encountered compatibility errors in Packet Tracer. Static EtherChannel does not negotiate with the neighboring switch, so matching configurations on both ends are essential. LACP remains the preferred production approach.
+
+### Day 4 – Layer 3 Switching and HSRP
+
+- Enabled IP routing on DS1 and DS2.
+- Configured all 11 departmental and infrastructure SVIs on both distribution switches.
+- Verified all 11 SVIs were operational (`up/up`).
+- Verified connected and local routes for the configured VLANs.
+- Configured HSRP version 2 for all 11 VLANs.
+- Distributed HSRP Active roles between DS1 and DS2.
+- Aligned HSRP Active roles with the intended STP root distribution.
+- Verified HSRP virtual IPs and Active/Standby states.
+- Tested VLAN 10 HSRP failover and recovery.
+
+**Day 4 verification result:** VLAN 10 successfully failed over to DS2 when the DS1 VLAN 10 SVI was shut down. After restoring the DS1 SVI, DS1 reclaimed the Active role. This verifies SVI-level HSRP failover and recovery, not full switch-outage resilience or end-to-end client traffic continuity.
+
+---
+
+## HSRP Active Gateway Distribution
+
+| VLAN | Department | Active Switch | Standby Switch |
+|---:|---|---|---|
+| 10 | Executive | DS1 | DS2 |
+| 20 | Administration | DS2 | DS1 |
+| 30 | Finance | DS1 | DS2 |
+| 40 | HR | DS2 | DS1 |
+| 50 | IT | DS1 | DS2 |
+| 60 | Retail Banking | DS2 | DS1 |
+| 70 | Servers | DS1 | DS2 |
+| 80 | Printers | DS2 | DS1 |
+| 90 | Corporate Wi-Fi | DS1 | DS2 |
+| 99 | Network Management | DS1 | DS2 |
+| 100 | Guest Wi-Fi | DS2 | DS1 |
+
+This distribution shares gateway responsibilities across both distribution switches rather than relying on one switch for every VLAN.
+
+---
+
+## Testing and Verification
+
+Testing is documented separately from implementation. A configured feature is not considered fully tested until its behavior has been verified.
+
+| Area | Current Status |
 |---|---|
-| 10 | Executive |
-| 20 | Administration |
-| 30 | Finance |
-| 40 | HR |
-| 50 | IT |
-| 60 | Retail Banking |
-| 70 | Servers |
-| 80 | Printers |
-| 90 | Corporate Wi-Fi |
-| 99 | Network Management |
-| 100 | Guest Wi-Fi |
-| 200 | DMZ |
-| 999 | Unused Native VLAN |
+| VLAN creation and assignment | Verified |
+| Trunk configuration | Verified |
+| Native VLAN 999 | Verified in trunk configuration |
+| Static EtherChannel | Verified |
+| Rapid PVST+ root distribution | Verified |
+| Distribution switch SVIs | Verified: 11/11 up/up on both switches |
+| HSRP configuration | Verified across all 11 VLANs |
+| VLAN 10 HSRP failover | Passed |
+| VLAN 10 HSRP recovery | Passed |
+| Remaining VLAN failover tests | Not run |
+| Client default-gateway connectivity | Not run |
+| Inter-VLAN client connectivity | Not run |
+| Complete distribution switch failure | Not run |
+| WAN, firewall, and NAT testing | Pending |
 
-## Network Architecture
+See the detailed test plans:
 
-The project follows a three-tier hierarchical network architecture.
+- [`tests/day3-layer2-test-plan.md`](tests/day3-layer2-test-plan.md)
+- [`tests/day4-hsrp-test-plan.md`](tests/day4-hsrp-test-plan.md)
 
-### 1. Core Layer
-
-Devices:
-- CORE1
-- CORE2
-
-Responsibilities:
-- Provides the high-speed network backbone.
-- Connects the distribution layer.
-- Supports a scalable enterprise network design.
-
-### 2. Distribution Layer
-
-Devices:
-- DS1
-- DS2
-
-Responsibilities:
-- Provides Layer 3 routing.
-- Provides VLAN gateway services.
-- Supports gateway redundancy.
-- Provides network policy enforcement.
-- Controls Layer 2 spanning-tree topology.
-
-### 3. Access Layer
-
-Devices:
-- ACC-F1
-- ACC-F2
-- ACC-F3
-- ACC-SRV
-
-Responsibilities:
-- Connects end-user devices.
-- Provides access to departmental VLANs.
-- Connects printers, wireless access points, and internal servers.
-
-### 4. Edge and Security
-
-Devices:
-- EDGE1
-- FW1
-
-Responsibilities:
-- Provides WAN connectivity.
-- Handles routing and NAT/PAT.
-- Provides firewall security between network zones.
-
-### 5. WAN / Internet
-
-Devices:
-- ISP1
-- ISP2
-- INET
-- SRV-INET
-
-Responsibilities:
-- Represents external network connectivity.
-- Provides simulated Internet services.
-- Supports the planned dual-ISP design.
-
-### 6. Public Services – DMZ
-
-Devices:
-- SW-DMZ
-- SRV-WEB
-
-Responsibilities:
-- Hosts public-facing services.
-- Separates external-facing servers from internal banking resources.
-- Provides an isolated network zone controlled by the firewall.
-
-## Technologies and Tools
-
-- Cisco Packet Tracer 9.0.1
-- Cisco IOS CLI
-- VLANs and IEEE 802.1Q trunking
-- Rapid PVST+
-- EtherChannel
-- Inter-VLAN Routing
-- HSRP
-- Static Routing
-- OSPF (planned)
-- DHCP and DNS
-- NAT/PAT
-- Access Control Lists (ACLs)
-- Firewall Security
-- Wireless Networking
-- Git and GitHub
-- Arch Linux
+---
 
 ## Repository Structure
 
 ```text
 regional-bank-network/
+│
 ├── addressing/
-│   └── .gitkeep
+│   ├── .gitkeep
+│   └── ip-addressing-plan.md
+│
 ├── configs/
 │   ├── ACC-F1-day3.txt
 │   ├── ACC-F2-day3.txt
 │   ├── ACC-F3-day3.txt
 │   ├── ACC-SRV-day3.txt
 │   ├── DS1-day3.txt
+│   ├── DS1-day4.txt
 │   ├── DS2-day3.txt
-│   └── SW-DMZ-day3.txt
+│   ├── DS2-day4.txt
+│   ├── SW-DMZ-day3.txt
+│   └── .gitkeep
+│
 ├── design/
 │   ├── topology.png
 │   └── .gitkeep
+│
 ├── docs/
 │   ├── day1-project-planning.md
 │   ├── day2-physical-topology-and-baseline.md
 │   ├── day3-progress.md
+│   ├── day4-progress.md
 │   └── .gitkeep
+│
 ├── packet-tracer/
 │   ├── phase0-devices.pkt
 │   ├── phase1-cabled.pkt
-│   └── phase1-day3-l2.pkt  
+│   ├── phase1-cabled.pkt~
+│   ├── phase1-day3-l2.pkt
+│   ├── phase2-day4-ds1-svis.pkt
+│   ├── phase2-day4-ds2-svis.pkt
+│   ├── phase2-day4-hsrp-complete.pkt
+│   └── .gitkeep
+│
 ├── tests/
+│   ├── day3-layer2-test-plan.md
+│   ├── day4-hsrp-test-plan.md
 │   └── .gitkeep
+│
 ├── troubleshooting/
+│   ├── day3-lacp-etherchannel-issue.md
 │   └── .gitkeep
+│
 ├── .gitignore
 └── README.md
 ```
 
-*Note: `.git/` is Git's internal metadata directory and is intentionally excluded from the repository structure shown above.*
+---
 
-## Implementation Progress
+## Packet Tracer Checkpoints
 
-| Phase | Description | Status |
-|---|---|---|
-| Phase 0 | Network planning and architecture design | Completed |
-| Day 2 | Physical topology, cabling, and baseline configuration | Completed |
-| Day 3 | VLANs, trunking, EtherChannel, and STP | Completed |
-| Phase 2 | Layer 3 implementation | Upcoming |
-| Phase 3 | Routing and gateway redundancy | Planned |
-| Phase 4 | Network services and WAN connectivity | Planned |
-| Phase 5 | Security implementation | Planned |
-| Phase 6 | Testing, troubleshooting, and documentation | Planned |
+| File | Description |
+|---|---|
+| `phase0-devices.pkt` | Initial device placement |
+| `phase1-cabled.pkt` | Physical topology and cabling |
+| `phase1-day3-l2.pkt` | Layer 2 implementation |
+| `phase2-day4-ds1-svis.pkt` | DS1 SVI implementation checkpoint |
+| `phase2-day4-ds2-svis.pkt` | DS2 SVI implementation checkpoint |
+| `phase2-day4-hsrp-complete.pkt` | Completed Day 4 SVI and HSRP configuration |
 
-## Completed Implementation Highlights
-
-### Physical Infrastructure
-- Designed and connected the network devices.
-- Established physical links between routers, switches, firewall, and servers.
-- Configured baseline settings on network devices.
-
-### Layer 2 Implementation
-- Created the required VLANs.
-- Configured access ports for departmental devices.
-- Configured 802.1Q trunk links.
-- Set the native VLAN to VLAN 999.
-- Disabled Dynamic Trunking Protocol negotiation on configured trunks.
-- Implemented Rapid PVST+.
-- Configured STP root bridge priorities across VLAN groups.
-- Implemented a static EtherChannel between DS1 and DS2.
-- Verified trunk operation, VLAN assignments, and EtherChannel status.
-
-**EtherChannel note:** Static EtherChannel mode was selected after LACP compatibility issues were encountered in the Packet Tracer simulation.
-
-## Design Considerations
-
-- Departmental VLANs provide logical network segmentation.
-- Redundant core and distribution switches support network availability.
-- HSRP is planned to provide default gateway redundancy.
-- Dual ISP connections provide a foundation for WAN redundancy.
-- The DMZ separates public-facing services from internal banking resources.
-- VLAN 999 is reserved as an unused native VLAN.
-- Network management traffic is separated using VLAN 99.
-
-The three-tier architecture is used as a learning and scalability model. A collapsed-core design may be more cost-effective for a smaller single-site deployment.
-
-## Documentation and Evidence
-
-The repository maintains project documentation, device configurations, Packet Tracer simulation files, topology diagrams, test evidence, and troubleshooting records.
-
-- `docs/` – Project planning and implementation documentation.
-- `configs/` – Saved network device configurations.
-- `design/` – Network topology diagram and design materials.
-- `packet-tracer/` – Cisco Packet Tracer simulation files.
-- `tests/` – Network testing plans and results.
-- `troubleshooting/` – Troubleshooting notes and solutions.
-- `addressing/` – IP addressing plans and subnetting documentation.
-
-## Project Goals
-
-This project demonstrates practical enterprise networking knowledge through network design, configuration, testing, troubleshooting, and technical documentation.
-
-The final goal is to build a complete simulated enterprise network and maintain it as a professional networking portfolio project.
+The `phase2-day4-hsrp-complete.pkt` file is the latest Day 4 checkpoint.
 
 ---
 
-**Project Status:** Active Development
+## Troubleshooting Documentation
 
-**Simulation Platform:** Cisco Packet Tracer 9.0.1
+Troubleshooting notes record actual implementation problems, observed symptoms, attempted solutions, and verified resolutions.
 
-**Operating System:** Arch Linux
+- [`troubleshooting/day3-lacp-etherchannel-issue.md`](troubleshooting/day3-lacp-etherchannel-issue.md) – Packet Tracer LACP compatibility issue and the static EtherChannel workaround.
+
+---
+
+## Upcoming Implementation
+
+The next development stages will focus on:
+
+1. Layer 3 core connectivity and routed backbone links.
+2. Routing between the distribution and core layers.
+3. Edge routing and dual ISP connectivity.
+4. ASA firewall interface configuration and security zones.
+5. DMZ connectivity and security policies.
+6. NAT/PAT and WAN connectivity testing.
+7. DHCP, DNS, and internal network services.
+8. Wireless LAN configuration and segmentation.
+9. ACLs and additional network security controls.
+10. Endpoint deployment and end-to-end connectivity testing.
+11. Final troubleshooting, documentation, and project validation.
+
+---
+
+## Learning Outcomes
+
+This project provides practical experience with:
+
+- Enterprise network architecture and hierarchical design.
+- IPv4 subnetting and address allocation.
+- VLANs and trunking.
+- Rapid PVST+ and Layer 2 loop prevention.
+- EtherChannel.
+- Layer 3 switching and SVIs.
+- HSRP gateway redundancy.
+- Cisco IOS configuration and verification.
+- Network troubleshooting and technical documentation.
+- Git and GitHub portfolio management.
+
+---
+
+## Project Philosophy
+
+This is a learning and portfolio project. Configurations, test results, and documentation are updated as implementation progresses.
+
+Only features that have actually been configured and verified are reported as completed. Planned features and untested behavior remain clearly identified as pending.
+
+**The goal is not just to build a network that works in Packet Tracer, but to understand why it works, how to verify it, and how to document it professionally.**
